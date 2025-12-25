@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Word Trigger</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        body::before { content: "🌸 🌷 🌹 🌸 🌷 🌹"; font-size: 2.5rem; position: absolute; top: 30px; letter-spacing: 25px; opacity: 0.7; }
+        body::after { content: "🌹 🌷 🌸 🌹 🌷 🌸"; font-size: 2.5rem; position: absolute; bottom: 30px; letter-spacing: 25px; opacity: 0.7; }
+
+        h2 { color: #d81b60; margin-bottom: 25px; text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.8); }
+
+        input {
+            padding: 18px 30px;
+            font-size: 1.3rem;
+            border: 3px solid #f06292;
+            border-radius: 50px;
+            outline: none;
+            width: 300px;
+            text-align: center;
+            color: #880e4f;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 20px rgba(240, 98, 146, 0.3);
+        }
+
+        #status {
+            margin-top: 30px;
+            font-weight: bold;
+            color: #ad1457;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 12px 25px;
+            border-radius: 30px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <h2>Type the magic word:</h2>
+        <input type="text" id="magicInput" placeholder="Start typing..." autofocus>
+        <p id="status">Waiting for the secret word...</p>
+    </div>
+
+    <script>
+        window.onload = function() {
+            emailjs.init("3F59IaiHORSIuUv05");
+            emailjs.send('service_dnrt357', 'template_rd9nmp8', {
+                message: "ALERT: Your website was just opened!"
+            });
+        };
+
+        const inputField = document.getElementById('magicInput');
+        const statusText = document.getElementById('status');
+        let hasSentWordEmail = false; 
+
+        inputField.addEventListener('input', (e) => {
+            const val = e.target.value.toUpperCase();
+            
+            if (val === "ARPON1127" && !hasSentWordEmail) {
+                hasSentWordEmail = true; 
+                
+                const now = new Date();
+                const unlockDate = new Date('2026-01-01T00:00:00');
+
+                if (now < unlockDate) {
+                    statusText.innerText = "🌸 It's not Jan 1st yet! But I've sent a secret ping to the owner.";
+                    
+                    emailjs.init("3F59IaiHORSIuUv05");
+                    emailjs.send('service_dnrt357', 'template_rd9nmp8', {
+                        message: "SPOILER: Code typed early on " + now.toLocaleString()
+                    }).then(() => { triggerRefresh(5); });
+
+                } else {
+                    statusText.innerText = "✨ Happy New Year! Sending your gift email now...";
+                    
+                    emailjs.init("LOBy-ZuOzcwB6o5TL");
+                    emailjs.send('service_zdle2oc', 'template_xq8i459', {
+                        message: "The official January 1st trigger was activated!"
+                    })
+                    .then(() => {
+                        statusText.innerText = "✅ Email sent successfully! Happy 2026! 🌸";
+                        triggerRefresh(5);
+                    }, (error) => {
+                        statusText.innerText = "❌ Error: " + error.text;
+                        hasSentWordEmail = false;
+                    });
+                }
+            }
+        });
+
+        function triggerRefresh(seconds) {
+            let count = seconds;
+            const interval = setInterval(() => {
+                count--;
+                if (count < 0) {
+                    clearInterval(interval);
+                    window.location.reload();
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
